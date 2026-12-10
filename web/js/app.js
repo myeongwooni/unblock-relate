@@ -373,10 +373,10 @@ function renderDetail() {
   // The what-if shelf: the courses that are open right now, plus the options
   // this course is missing, ordered by how many doors each one opens.
   const impact = new Map(state.data.impact.map((row) => [row.code, row.unlocked]));
-  const openNow = state.data.readiness
-    .filter((row) => row.ready)
-    .map((row) => row.code)
-    .filter((item) => !state.ctx.passed.has(item) && !state.ctx.enrolled.has(item));
+  const openNow = [
+    ...state.data.readiness.filter((row) => row.ready).map((row) => row.code),
+    ...state.ctx.enrolled.keys(),
+  ].filter((item) => !state.ctx.passed.has(item));
   const unmetOptions = groups
     .filter((group) => !group.satisfied)
     .flatMap((group) => group.options ?? [])

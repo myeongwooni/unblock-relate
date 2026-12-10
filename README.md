@@ -1,5 +1,7 @@
 # Unblock
 
+[한국어 버전 (README.ko.md)](README.ko.md)
+
 **A prerequisite graph that explains every locked course — and finds the one course that opens it.**
 
 Live demo: **https://myeongwooni.github.io/unblock-relate/** (no install, no API key, no account — Relate runs as WebAssembly in the tab)

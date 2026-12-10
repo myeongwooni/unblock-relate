@@ -6,12 +6,12 @@
  * always looks the same, which is what makes it readable as a map.
  */
 
-const NODE_W = 92;
-const NODE_H = 30;
-const COL_GAP = 132;
-const MARGIN_X = 28;
-const MARGIN_Y = 34;
-const HEIGHT = 812;
+const NODE_W = 96;
+const NODE_H = 28;
+const COL_GAP = 190;
+const MARGIN_X = 30;
+const MARGIN_Y = 40;
+const HEIGHT = 860;
 
 const LEVELS = [100, 200, 300, 400];
 
@@ -126,11 +126,10 @@ export function createGraph({ svg, onSelect, onHover }) {
         const to = positions.get(edge.to);
         if (!from || !to) return '';
         const path = edgePath(from, to);
-        const inAncestors = edge.to === selected || related.ancestors.has(edge.to);
-        const pathEdge = inAncestors && (edge.from === selected || related.ancestors.has(edge.from));
-        const unlockEdge =
-          (edge.from === selected || related.descendants.has(edge.from)) &&
-          (edge.to === selected || related.descendants.has(edge.to));
+        // Only the edges touching the selection are highlighted: colouring every
+        // edge among the ancestors turns the map into spaghetti.
+        const pathEdge = edge.to === selected;
+        const unlockEdge = edge.from === selected;
         const hoveredEdge =
           focus && ((focus.ancestors.has(edge.from) || focus.ancestors.has(edge.to)) ||
             (focus.descendants.has(edge.from) || focus.descendants.has(edge.to)));

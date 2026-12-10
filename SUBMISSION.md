@@ -92,7 +92,7 @@ Everything is inspectable: each panel has a "Cypher behind this panel" disclosur
 
 ## AI disclosure
 
-Built during the hackathon with an AI coding assistant (**Pickle, driving Claude**): it drafted the curriculum dataset, the Cypher statements, the UI and the test suite alongside the author, who set the design, ran every command, and reviewed the result. No code was copied from another project; the only third-party code is `@relate/relate` and `@relate/relate-wasm` (Apache-2.0, vendored in `web/vendor/relate-wasm`) and `jsdom` (MIT, test-only). The university, its catalogue and the student are fictional. All original code is MIT-licensed.
+Built during the hackathon with an **AI coding assistant** (Pickle): it drafted the curriculum dataset, the Cypher statements, the UI and the test suite alongside the author, who set the design, ran every command, and reviewed the result. No code was copied from another project; the only third-party code is `@relate/relate` and `@relate/relate-wasm` (Apache-2.0, vendored in `web/vendor/relate-wasm`) and `jsdom` (MIT, test-only). The university, its catalogue and the student are fictional. All original code is MIT-licensed.
 
 ## Links
 

@@ -174,7 +174,7 @@ CI: `.github/workflows/ci.yml` lives in `docs/github-workflows/ci.yml` in this r
 
 ## AI-assisted development
 
-This project was built during the Relate by Neo4j Hackathon (Nov 11 – Dec 12, 2026) with an **AI coding assistant** (Pickle, driving Claude): it drafted the curriculum dataset, the Cypher statements, the UI and the test suite alongside the author, who directed the design, ran every command, and reviewed the result. No code was copied from other projects; the only third-party code is `@relate/relate` and `@relate/relate-wasm` (Apache-2.0, vendored), and `jsdom` (MIT, test-only). The dataset is fictional: "Northgate University" and its catalogue do not exist, and no real student data is used. All code is MIT-licensed (`LICENSE`).
+This project was built during the Relate by Neo4j Hackathon (Nov 11 – Dec 12, 2026) with an **AI coding assistant** (Pickle): it drafted the curriculum dataset, the Cypher statements, the UI and the test suite alongside the author, who directed the design, ran every command, and reviewed the result. No code was copied from other projects; the only third-party code is `@relate/relate` and `@relate/relate-wasm` (Apache-2.0, vendored), and `jsdom` (MIT, test-only). The dataset is fictional: "Northgate University" and its catalogue do not exist, and no real student data is used. All code is MIT-licensed (`LICENSE`).
 
 ## Limitations
 

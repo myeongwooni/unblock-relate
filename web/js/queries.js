@@ -328,6 +328,7 @@ export function verdictFor(code, row, ctx, extra = { codes: [], credits: 0 }) {
     return {
       status: 'blocked',
       groups,
+      blocking,
       blockingCount: blocking.length,
       missing: blocking.reduce((n, group) => n + group.need, 0),
     };

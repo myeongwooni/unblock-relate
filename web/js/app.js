@@ -487,7 +487,7 @@ function paintDetailQueries(entry) {
   if (blockerSection) {
     const byCode = new Map();
     for (const row of entry.blockers) {
-      const leaf = row.path[0];
+      const leaf = row.path[row.path.length - 1];
       const hops = row.hops;
       if (!byCode.has(leaf) || byCode.get(leaf) > hops) byCode.set(leaf, hops);
     }

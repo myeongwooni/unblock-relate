@@ -13,7 +13,7 @@
     "build:store": "node tools/build-store.mjs",
     "build:web-data": "node tools/build-web-data.mjs",
     "build": "npm run build:seed && npm run build:store && npm run build:web-data",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "inspect": "node tools/inspect.mjs",
     "serve": "node tools/serve.mjs"
   },

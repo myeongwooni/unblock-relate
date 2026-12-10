@@ -74,6 +74,7 @@ const graph = createGraph({
   svg: dom.graph,
   onSelect: (code) => selectCourse(code),
   onHover: (code) => {
+    if (code === state.hovered) return;
     state.hovered = code;
     drawGraph();
   },

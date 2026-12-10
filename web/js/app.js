@@ -370,14 +370,20 @@ function renderDetail() {
     .join('');
 
   const cached = state.detail.get(code);
-  const whatIfOptions = [
-    ...new Set(
-      groups
-        .filter((group) => !group.satisfied)
-        .flatMap((group) => group.options ?? [])
-        .filter((option) => !state.ctx.passed.has(option) && !state.ctx.enrolled.has(option))
-    ),
-  ];
+  // The what-if shelf: the courses that are open right now, plus the options
+  // this course is missing, ordered by how many doors each one opens.
+  const impact = new Map(state.data.impact.map((row) => [row.code, row.unlocked]));
+  const openNow = state.data.readiness
+    .filter((row) => row.ready)
+    .map((row) => row.code)
+    .filter((item) => !state.ctx.passed.has(item) && !state.ctx.enrolled.has(item));
+  const unmetOptions = groups
+    .filter((group) => !group.satisfied)
+    .flatMap((group) => group.options ?? [])
+    .filter((option) => !state.ctx.passed.has(option) && !state.ctx.enrolled.has(option));
+  const whatIfOptions = [...new Set([...openNow, ...unmetOptions])]
+    .sort((a, b) => (impact.get(b) ?? 0) - (impact.get(a) ?? 0) || a.localeCompare(b))
+    .slice(0, 12);
 
   dom.detail.innerHTML = `
     <div class="detail-head">
@@ -425,7 +431,10 @@ function renderDetail() {
              <div class="whatif">
                <div class="whatif-row">
                  <select id="whatif-select">${whatIfOptions
-                   .map((option) => `<option value="${esc(option)}">${esc(option)}</option>`)
+                   .map(
+                     (option) =>
+                       `<option value="${esc(option)}">${esc(option)} · opens ${impact.get(option) ?? 0}</option>`
+                   )
                    .join('')}</select>
                  <button class="primary" id="whatif-run" type="button">Simulate a pass</button>
                </div>

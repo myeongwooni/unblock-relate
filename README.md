@@ -97,7 +97,7 @@ npm run inspect
 #    open now    CS201 CS230 ENGL210 MATH171 MATH251 PHYS102 STAT210 ...
 #    CS410       21 prerequisite paths, deepest 4 hops
 
-# 2. Run the tests (30 tests, against the real engine).
+# 2. Run the tests (31 tests, against the real engine).
 npm test
 
 # 3. Open the demo locally.
@@ -117,7 +117,7 @@ npm run build     # seed.cypher -> data/unblock.rl -> web/data/*
 
 1. **Click `CS410`** (a red node, bottom right). The right panel says *Locked*, with two unmet requirement groups — `All 2 of CS310, CS330` and `One of CS320/CS340/CS370`.
 2. **"What is actually in the way"** lists the courses you could actually take now — CS201 (in progress), ENGL210, MATH171 — rather than the ten unmet courses above them.
-3. **"Simulate a pass"** on `CS330`. The panel answers with how many courses would open and whether CS410 would then be clear, then notes the transaction was rolled back.
+3. Press **"Simulate a pass"** — the shelf is ordered by impact and starts on `CS201 · opens 4`. The panel answers with the courses that would open and whether CS410 would then be clear, then notes the transaction was rolled back.
 4. **"Earliest feasible term"** plans the terms: CS310/CS210/CS220 in Spring 2027, … CS410 in Fall 2028.
 5. **Change the term selector to Spring 2027** — nodes that are eligible but not offered (`ART120`) turn amber. Then run *"Which single course unlocks the most doors"* in the Cypher console at the bottom.
 
@@ -160,7 +160,7 @@ The UI is plain ES modules — no framework, no build step: `web/js/app.js` (pan
 npm test    # node --test tests/*.test.mjs
 ```
 
-30 tests, all against the real engine (`@relate/relate` native module, and the WASM build for the page):
+31 tests, all against the real engine (`@relate/relate` native module, and the WASM build for the page):
 
 - `tests/seed.test.mjs` — the seed parses, seeds 232 nodes / 545 relationships, is idempotent, and **matches the committed `.rl` store**; the store opens read-only and refuses writes.
 - `tests/rules.test.mjs` — the verdicts: a course is `open` only when every group is satisfied and it runs that term; the capstone is blocked by exactly two groups; a credit-floor course is blocked on credits; a hypothetical pass satisfies only the groups it belongs to; blockers reach four levels deep; the impact ranking puts CS201 first (+4 courses); the planner reaches CS410 in Fall 2028 and respects Spring-only/Fall-only offering windows.

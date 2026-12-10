@@ -104,7 +104,7 @@ npm ci
 # 1. 서버 없이 저장소 안의 영속 그래프(.rl)를 읽기 전용으로 바로 확인합니다.
 npm run inspect
 
-# 2. 실제 Relate 엔진 대상 테스트 30개를 실행합니다.
+# 2. 실제 Relate 엔진 대상 테스트 31개를 실행합니다.
 npm test
 
 # 3. 로컬 웹 서버로 데모를 실행합니다.
@@ -122,7 +122,7 @@ npm run build     # seed.cypher -> data/unblock.rl -> web/data/*
 ### 5단계 데모 체험 가이드
 1. 오른쪽 아래 빨간 노드 **`CS410`** 을 클릭해 보세요. 우측 패널에 *Locked* 상태와 함께 부족한 2개의 요건 그룹(`CS310·CS330 모두 필요`, `CS320/340/370 중 1과목 필요`)이 표시됩니다.
 2. **"What is actually in the way"** 항목을 보면 상위 과목 전체가 아니라, 지금 당장 들을 수 있는 출발 과목(`CS201 수강 중`, `ENGL210`, `MATH171`)만 콕 집어 줍니다.
-3. **`CS330`** 옆의 **"Simulate a pass"** 를 누르면 가상 패스 시 몇 개 과목이 열리는지, `CS410`까지 도달하는지 즉시 보여준 뒤 트랜잭션을 롤백합니다.
+3. **"Simulate a pass"** 를 누르면(후보는 영향도 순으로 정렬되어 `CS201 · opens 4`가 기본값) 가상 패스 시 몇 개 과목이 열리는지, `CS410`까지 도달하는지 즉시 보여준 뒤 트랜잭션을 롤백합니다.
 4. **"Earliest feasible term"** 에서 학기당 12학점 제한과 개설 학기를 반영해 `2027 봄 → … → 2028 가을 CS410` 수강 계획을 확인해 보세요.
 5. 상단 **학기 선택을 `Spring 2027`로 바꾸면** 선수 요건은 충족했지만 그 학기에 개설되지 않는 과목(`ART120`)이 주황색으로 바뀝니다. 하단 Cypher 콘솔에서 *"Which single course unlocks the most doors"* 예제도 실행해 보세요.
 
@@ -149,7 +149,7 @@ npm run build     # seed.cypher -> data/unblock.rl -> web/data/*
 npm test    # node --test tests/*.test.mjs
 ```
 
-실제 `@relate/relate` 네이티브 엔진 및 WASM 엔진을 대상으로 30개 테스트가 모두 통과합니다.
+실제 `@relate/relate` 네이티브 엔진 및 WASM 엔진을 대상으로 31개 테스트가 모두 통과합니다.
 - `tests/seed.test.mjs`: 시드 파싱, 노드/관계 수 일치, 멱등성, `.rl` 파일 읽기 전용 검증
 - `tests/rules.test.mjs`: 과목 판정 규칙, 캡스톤 차단 그룹, 학점 하한, 4홉 차단 탐색, 영향도 1위(`CS201`, +4과목), 개설 학기 기반 계획 검증
 - `tests/transactions.test.mjs`: 트랜잭션 내 가상 이수 및 롤백 원복, 커밋 영속성, 실패 쿼리 격리 검증

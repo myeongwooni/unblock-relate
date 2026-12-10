@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild the seed and the store from data/curriculum.json
+        run: npm run build:seed && npm run build:store && npm run build:web-data
+
+      - name: Generated text files match the committed ones
+        run: git diff --exit-code data/seed.cypher web/data/seed.cypher web/data/meta.json
+
+      - name: Seed the graph into a fresh store and inspect it
+        run: npm run inspect
+
+      - name: Run the test suite against the real engine
+        run: npm test

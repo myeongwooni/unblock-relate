@@ -20,5 +20,8 @@
   "dependencies": {
     "@relate/relate": "^1.6.0",
     "@relate/relate-wasm": "^1.6.0"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
   }
 }

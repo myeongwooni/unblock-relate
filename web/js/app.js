@@ -66,6 +66,10 @@ const dom = {
   clearSelection: $('#clear-selection'),
 };
 
+// The worker resolves a relative fetch against its own URL, so the seed is
+// handed over as an absolute URL computed by the page.
+const SEED_URL = new URL('data/seed.cypher', document.baseURI).href;
+
 const graph = createGraph({
   svg: dom.graph,
   onSelect: (code) => selectCourse(code),
@@ -81,7 +85,7 @@ async function boot() {
     state.meta = await fetch('data/meta.json', { cache: 'no-store' }).then((r) => r.json());
     dom.bootText.textContent = 'Loading Relate (WebAssembly)…';
     state.engine = new Engine();
-    const info = await state.engine.open('data/seed.cypher', state.meta.version);
+    const info = await state.engine.open(SEED_URL, state.meta.version);
     dom.engineChip.classList.add('chip-live');
     dom.storeChip.textContent = `${info.mode === 'opfs' ? 'OPFS store' : 'in-memory store'} · ${info.nodes} nodes`;
     dom.storeChip.title =
@@ -792,7 +796,7 @@ dom.storeChip.addEventListener('click', async () => {
   if (!confirm('Re-seed the in-browser store from data/seed.cypher? Anything you committed is discarded.')) return;
   dom.storeChip.textContent = 're-seeding…';
   try {
-    const info = await state.engine.reset('data/seed.cypher', state.meta.version);
+    const info = await state.engine.reset(SEED_URL, state.meta.version);
     dom.storeChip.textContent = `${info.mode === 'opfs' ? 'OPFS store' : 'in-memory store'} · ${info.nodes} nodes`;
     state.detail.clear();
     state.whatIf = null;

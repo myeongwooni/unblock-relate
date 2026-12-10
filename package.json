@@ -1,0 +1,24 @@
+{
+  "name": "unblock-relate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A prerequisite graph that explains every locked course and finds what opens it. Built on Relate by Neo4j.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:seed": "node tools/build-seed.mjs",
+    "build:store": "node tools/build-store.mjs",
+    "build:web-data": "node tools/build-web-data.mjs",
+    "build": "npm run build:seed && npm run build:store && npm run build:web-data",
+    "test": "node --test tests/",
+    "inspect": "node tools/inspect.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "@relate/relate": "^1.6.0",
+    "@relate/relate-wasm": "^1.6.0"
+  }
+}

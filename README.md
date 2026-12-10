@@ -6,7 +6,6 @@
 
 Live demo: **https://myeongwooni.github.io/unblock-relate/** (no install, no API key, no account — Relate runs as WebAssembly in the tab)
 
-<!-- TODO(before submission): replace with a screenshot committed to the repo -->
 ![Unblock: the prerequisite map, with CS410 selected](docs/screenshot-map.png)
 
 Unblock is a degree-planning demo for a fictional university. It answers the three questions a course catalogue cannot:

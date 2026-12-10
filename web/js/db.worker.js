@@ -72,7 +72,7 @@ async function seed(seedUrl) {
 }
 
 async function open(seedUrl, seedVersion) {
-  if (db) return info();
+  if (db) return summary();
   version = seedVersion;
   const wasmUrl = new URL('../vendor/relate-wasm/relate_bg.wasm', import.meta.url);
   await init(wasmUrl);
@@ -91,11 +91,11 @@ async function open(seedUrl, seedVersion) {
     }
     seeded = await seed(seedUrl);
   }
-  const info = await info();
-  return { ...info, seeded };
+  const stats = await summary();
+  return { ...stats, seeded };
 }
 
-async function info() {
+async function summary() {
   const counts = envelope('MATCH (n) RETURN count(n) AS nodes');
   const rels = envelope('MATCH ()-[r]->() RETURN count(r) AS relationships');
   return {
@@ -135,7 +135,7 @@ self.onmessage = async (event) => {
       case 'reset': {
         db.reset();
         const seeded = await seed(seedUrl);
-        respond(id, true, { result: { ...(await info()), seeded } });
+        respond(id, true, { result: { ...(await summary()), seeded } });
         break;
       }
       case 'classify':

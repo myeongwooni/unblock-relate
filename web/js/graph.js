@@ -1,17 +1,19 @@
 /**
  * graph.js — the prerequisite map.
  *
- * A deterministic layered layout (one column per course level, barycentre
- * ordering inside each column) instead of a force simulation: the same graph
- * always looks the same, which is what makes it readable as a map.
+ * A deterministic layered layout instead of a force simulation: one column per
+ * course level, barycentre ordering inside each level, and a level with more
+ * courses than fits is split over two columns. The same graph always looks the
+ * same, which is what makes it readable as a map.
  */
 
 const NODE_W = 96;
 const NODE_H = 28;
-const COL_GAP = 190;
+const COL_GAP = 128;
 const MARGIN_X = 30;
-const MARGIN_Y = 40;
-const HEIGHT = 860;
+const MARGIN_Y = 44;
+const HEIGHT = 688;
+const MAX_ROWS = 10;
 
 const LEVELS = [100, 200, 300, 400];
 
@@ -66,20 +68,38 @@ export function createGraph({ svg, onSelect, onHover }) {
       }
     }
 
-    const maxCount = Math.max(...[...byLevel.values()].map((list) => list.length));
-    const rowGap = (HEIGHT - 2 * MARGIN_Y - NODE_H) / Math.max(1, maxCount - 1);
-    byLevel.forEach((list) => {
-      // Spread each column over the full height, centred.
-      const span = rowGap * (list.length - 1);
+    // A crowded level is split over several columns, interleaved so the
+    // barycentre ordering still holds vertically across the split.
+    const columns = [];
+    for (const level of LEVELS) {
+      const list = byLevel.get(level);
+      const parts = Math.max(1, Math.ceil(list.length / MAX_ROWS));
+      for (let part = 0; part < parts; part += 1) {
+        columns.push({
+          level,
+          part,
+          parts,
+          list: list.filter((_, index) => index % parts === part),
+        });
+      }
+    }
+
+    const maxRows = Math.max(...columns.map((column) => column.list.length));
+    const rowGap = (HEIGHT - 2 * MARGIN_Y - NODE_H) / Math.max(1, maxRows - 1);
+    columns.forEach((column, columnIndex) => {
+      const x = MARGIN_X + columnIndex * (NODE_W + COL_GAP);
+      const span = rowGap * (column.list.length - 1);
       const offset = (HEIGHT - 2 * MARGIN_Y - NODE_H - span) / 2;
-      list.forEach((course, index) => {
+      column.list.forEach((course, index) => {
         const position = positions.get(course.code);
+        position.x = x;
+        position.column = columnIndex;
         position.y = MARGIN_Y + offset + index * rowGap;
       });
     });
 
-    const width = MARGIN_X * 2 + LEVELS.length * NODE_W + (LEVELS.length - 1) * COL_GAP;
-    return { positions, parents, children, width, height: HEIGHT };
+    const width = MARGIN_X * 2 + columns.length * NODE_W + (columns.length - 1) * COL_GAP;
+    return { positions, parents, children, columns, width, height: HEIGHT };
   }
 
   function edgePath(from, to) {
@@ -170,10 +190,14 @@ export function createGraph({ svg, onSelect, onHover }) {
       })
       .join('');
 
-    const levelMarkup = LEVELS.map((level, index) => {
-      const x = MARGIN_X + index * (NODE_W + COL_GAP);
-      return `<text class="level-label" x="${x}" y="18">${level}-level</text>`;
-    }).join('');
+    const levelMarkup = layout.columns
+      .map((column, index) => {
+        const x = MARGIN_X + index * (NODE_W + COL_GAP);
+        const previous = layout.columns[index - 1];
+        const repeated = previous && previous.level === column.level;
+        return `<text class="level-label" x="${x}" y="20">${repeated ? '·' : `${column.level}-level`}</text>`;
+      })
+      .join('');
 
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     svg.innerHTML = `<g class="levels">${levelMarkup}</g><g class="edges">${edgeMarkup}</g><g class="nodes">${nodeMarkup}</g>`;

@@ -164,9 +164,9 @@ function rebuildContext() {
 
 /** Live verdict for a course, or null when it is not in the graph. */
 function verdictOf(code) {
-  const row = state.ctx.rows.get(code);
-  if (!row) return null;
-  return Q.verdictFor(code, row, state.ctx);
+  if (!state.ctx.courseByCode.has(code)) return null;
+  // Passed courses have no readiness row: the transcript answers for them.
+  return Q.verdictFor(code, state.ctx.rows.get(code) ?? null, state.ctx);
 }
 
 function statusOf(code) {

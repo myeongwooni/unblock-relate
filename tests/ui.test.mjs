@@ -162,6 +162,15 @@ test('every course is drawn once on the map and once in the list', () => {
   assert.match(doc.querySelector('#graph-sub').textContent, /50 courses/);
 });
 
+test('passed courses show as passed, not as unknown', () => {
+  const doc = dom.window.document;
+  const passedRow = [...doc.querySelectorAll('#course-list .course-row')].find((el) => el.textContent.includes('CS101'));
+  assert.equal(passedRow.querySelector('.state').textContent, 'Passed');
+  assert.match(doc.querySelector('#stage-foot').textContent, /8 passed/);
+  const node = doc.querySelector('#graph .node-passed');
+  assert.ok(node, 'at least one node is drawn as passed');
+});
+
 test('the selected course gets a verdict, requirements and the paths that block it', async () => {
   const doc = dom.window.document;
   const painted = await until(() => doc.querySelector('#blocker-section .start-chip'));

@@ -79,6 +79,8 @@ strong { font-weight: 600; }
   display: grid;
   grid-template-columns: 296px minmax(0, 1fr) 404px;
   min-height: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 .panel {
